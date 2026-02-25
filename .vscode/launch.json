@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug gosched serve",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/gosched",
+      "args": ["serve"],
+      "env": {
+        //"MSSQL_CONN": "sqlserver://sa:pwd@localhost:1433?database=gosched&encrypt=disable",
+        "MSSQL_CONN": "sqlserver://localhost?database=gosched&integratedSecurity=true",
+        "GOSCHED_INTERNAL_RUNNER": "1"
+      }
+    },
+    {
+      "name": "Debug gosched migrate",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/gosched",
+      "args": ["migrate", "up"],
+      "env": {
+        //"MSSQL_CONN": "sqlserver://sa:pwd@localhost:1433?database=gosched&encrypt=disable",
+        "MSSQL_CONN": "sqlserver://localhost?database=gosched&integratedSecurity=true",
+      }
+    }
+  ]
+}
